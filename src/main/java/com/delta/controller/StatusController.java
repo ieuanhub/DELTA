@@ -2,11 +2,18 @@ package com.delta.controller;
 
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import java.util.Map;
 import java.util.HashMap;
+import com.delta.simulation.RaceSimulator;
 
 @RestController
 public class StatusController {
+
+    private final RaceSimulator simulator;
+    public StatusController(RaceSimulator simulator){
+        this.simulator = simulator;
+    }
 
     @GetMapping("/api/status")
     public String getStatus() {
@@ -31,9 +38,20 @@ public class StatusController {
     public Map<String, Object> getRaceInfo() {
         Map<String, Object> race = new HashMap<>();
         race.put("track", "Monaco");
-        race.put("raceStatus", "Not Started");
-        race.put("currentLap", 1);
+        race.put("raceStatus", simulator.getRaceStatus());
+        race.put("currentLap", simulator.getCurrentLap());
         race.put("totalLaps", 78);
         return race;
     }
+
+    @PostMapping("/api/race/start")
+    public void startRace(){
+        simulator.startRace();
+    }
+
+    @PostMapping("/api/race/lap/complete")
+    public void completeLap(){
+        simulator.completeLap();
+    }
+
 }

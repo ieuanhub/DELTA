@@ -1,10 +1,13 @@
 package com.delta.simulation;
 
+import org.springframework.stereotype.Service;
+
+@Service
 public class RaceSimulator {
 
-    int currentLap = 1;
-    int completedLaps = 0;
-    String raceStatus = "Not Started";
+    private int currentLap = 1;
+    private int completedLaps = 0;
+    private String raceStatus = "Not Started";
 
     public void completeLap() {
         if (completedLaps < 78 && raceStatus.equals("Running")) {
@@ -21,5 +24,17 @@ public class RaceSimulator {
         if (raceStatus.equals("Not Started")) {
             raceStatus = "Running";
         }
+    }
+
+    public String getRaceStatus(){
+        return raceStatus;
+    }
+
+    public int getCurrentLap(){
+        return currentLap;
+    }
+
+    public int getCompletedLaps(){
+        return completedLaps;
     }
 }

@@ -11,7 +11,7 @@ public class RaceSimulatorTest {
     void testStartRace() {
         simulator.startRace();
 
-        assertEquals("Running", simulator.raceStatus);
+        assertEquals("Running", simulator.getRaceStatus());
     }
 
     @Test
@@ -19,7 +19,7 @@ public class RaceSimulatorTest {
         simulator.startRace();
         simulator.startRace();
 
-        assertEquals("Running", simulator.raceStatus);
+        assertEquals("Running", simulator.getRaceStatus());
     }
 
     @Test
@@ -27,8 +27,8 @@ public class RaceSimulatorTest {
         simulator.startRace();
         simulator.completeLap();
 
-        assertEquals(1, simulator.completedLaps);
-        assertEquals(2, simulator.currentLap);
+        assertEquals(1, simulator.getCompletedLaps());
+        assertEquals(2, simulator.getCurrentLap());
     }
 
     @Test
@@ -37,9 +37,9 @@ public class RaceSimulatorTest {
         for (int i = 0; i < 78; i++) {
             simulator.completeLap();
         }
-        assertEquals(78, simulator.completedLaps);
-        assertEquals(78, simulator.currentLap);
-        assertEquals("Finished", simulator.raceStatus);
+        assertEquals(78, simulator.getCompletedLaps());
+        assertEquals(78, simulator.getCurrentLap());
+        assertEquals("Finished", simulator.getRaceStatus());
     }
 
     @Test
@@ -52,16 +52,18 @@ public class RaceSimulatorTest {
 
         simulator.completeLap();
 
-        assertEquals(78, simulator.completedLaps);
-        assertEquals(78, simulator.currentLap);
-        assertEquals("Finished", simulator.raceStatus);
+        assertEquals(78, simulator.getCompletedLaps());
+        assertEquals(78, simulator.getCurrentLap());
+        assertEquals("Finished", simulator.getRaceStatus());
     }
 
     @Test
     void testCannotCompleteLapBeforeRaceStarts(){
         simulator.completeLap();
 
-        assertEquals(0, simulator.completedLaps);
+        assertEquals(0, simulator.getCompletedLaps());
+        assertEquals(1, simulator.getCurrentLap());
+        assertEquals("Not Started", simulator.getRaceStatus());
     }
 
 }
