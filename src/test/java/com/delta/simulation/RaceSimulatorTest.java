@@ -42,4 +42,19 @@ public class RaceSimulatorTest {
         assertEquals("Finished", simulator.raceStatus);
     }
 
+    @Test
+    void testCannotCompleteLapAfterRaceFinishes() {
+        simulator.startRace();
+
+        for (int i = 0; i < 78; i++) {
+            simulator.completeLap();
+        }
+
+        simulator.completeLap();
+
+        assertEquals(78, simulator.completedLaps);
+        assertEquals(78, simulator.currentLap);
+        assertEquals("Finished", simulator.raceStatus);
+    }
+
 }
