@@ -57,4 +57,11 @@ public class RaceSimulatorTest {
         assertEquals("Finished", simulator.raceStatus);
     }
 
+    @Test
+    void testCannotCompleteLapBeforeRaceStarts(){
+        simulator.completeLap();
+
+        assertEquals(0, simulator.completedLaps);
+    }
+
 }
