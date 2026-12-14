@@ -66,4 +66,18 @@ public class RaceSimulatorTest {
         assertEquals("Not Started", simulator.getRaceStatus());
     }
 
+    @Test 
+    void testEndRace(){
+        simulator.startRace();
+        simulator.endRace();
+
+        assertEquals("Finished", simulator.getRaceStatus());
+    }
+
+    @Test 
+    void testCannotEndRaceBeforeStarting(){
+        simulator.endRace();
+
+        assertEquals("Not Started", simulator.getRaceStatus());
+    }
 }

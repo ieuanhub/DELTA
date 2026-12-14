@@ -37,4 +37,10 @@ public class RaceSimulator {
     public int getCompletedLaps(){
         return completedLaps;
     }
+
+    public void endRace(){
+        if (raceStatus.equals("Running")){
+            raceStatus = "Finished";
+        }
+    }
 }

@@ -40,6 +40,7 @@ public class StatusController {
         race.put("track", "Monaco");
         race.put("raceStatus", simulator.getRaceStatus());
         race.put("currentLap", simulator.getCurrentLap());
+        race.put("completedLaps", simulator.getCompletedLaps());
         race.put("totalLaps", 78);
         return race;
     }
@@ -47,6 +48,11 @@ public class StatusController {
     @PostMapping("/api/race/start")
     public void startRace(){
         simulator.startRace();
+    }
+
+    @PostMapping("/api/race/end")
+    public void endRace(){
+        simulator.endRace();
     }
 
     @PostMapping("/api/race/lap/complete")
