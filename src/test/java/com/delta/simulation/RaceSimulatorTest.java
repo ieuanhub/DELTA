@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class RaceSimulatorTest {
 
-    RaceSimulator simulator = new RaceSimulator();
+    RaceSimulator simulator = new RaceSimulator(78);
 
     @Test
     void testStartRace() {
@@ -58,7 +58,7 @@ public class RaceSimulatorTest {
     }
 
     @Test
-    void testCannotCompleteLapBeforeRaceStarts(){
+    void testCannotCompleteLapBeforeRaceStarts() {
         simulator.completeLap();
 
         assertEquals(0, simulator.getCompletedLaps());
@@ -66,18 +66,31 @@ public class RaceSimulatorTest {
         assertEquals("Not Started", simulator.getRaceStatus());
     }
 
-    @Test 
-    void testEndRace(){
+    @Test
+    void testEndRace() {
         simulator.startRace();
         simulator.endRace();
 
         assertEquals("Finished", simulator.getRaceStatus());
     }
 
-    @Test 
-    void testCannotEndRaceBeforeStarting(){
+    @Test
+    void testCannotEndRaceBeforeStarting() {
         simulator.endRace();
 
         assertEquals("Not Started", simulator.getRaceStatus());
     }
+
+    @Test
+    void testRaceFinishesAfter52Laps() {
+        RaceSimulator silverstoneSimulator = new RaceSimulator(52);
+        silverstoneSimulator.startRace();
+        for (int i = 0; i < 52; i++) {
+            silverstoneSimulator.completeLap();
+        }
+        assertEquals(52, silverstoneSimulator.getCompletedLaps());
+        assertEquals(52, silverstoneSimulator.getCurrentLap());
+        assertEquals("Finished", silverstoneSimulator.getRaceStatus());
+    }
+
 }

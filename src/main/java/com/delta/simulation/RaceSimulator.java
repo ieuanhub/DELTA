@@ -1,18 +1,20 @@
 package com.delta.simulation;
 
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Value;
 
 @Service
 public class RaceSimulator {
 
     private int currentLap = 1;
     private int completedLaps = 0;
+    private int totalLaps;
     private String raceStatus = "Not Started";
 
     public void completeLap() {
-        if (completedLaps < 78 && raceStatus.equals("Running")) {
+        if (completedLaps < totalLaps && raceStatus.equals("Running")) {
             completedLaps++;
-            if (completedLaps == 78) {
+            if (completedLaps == totalLaps) {
                 raceStatus = "Finished";
             } else {
                 currentLap++;
@@ -42,5 +44,9 @@ public class RaceSimulator {
         if (raceStatus.equals("Running")){
             raceStatus = "Finished";
         }
+    }
+
+    public RaceSimulator(@Value("${delta.race.total-laps:78}") int laps){
+        totalLaps = laps;
     }
 }
