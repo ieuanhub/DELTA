@@ -1,8 +1,8 @@
-
 package com.delta.simulation;
 
+import com.delta.circuit.Circuit;
+
 import org.springframework.stereotype.Service;
-import org.springframework.beans.factory.annotation.Value;
 
 /**
  * Manages the state and progress of a DELTA race simulation.
@@ -94,11 +94,11 @@ public class RaceSimulator {
     }
 
     /**
-     * Creates a race simulator with a specified total lap count.
+     * Creates a race simulator using the selected circuit.
      *
-     * @param laps the total number of laps for the race.
+     * @param circuit the circuit used for the race.
      */
-    public RaceSimulator(@Value("${delta.race.total-laps:78}") int laps) {
-        totalLaps = laps;
+    public RaceSimulator(Circuit circuit) {
+        totalLaps = circuit.getTotalLaps();
     }
 }

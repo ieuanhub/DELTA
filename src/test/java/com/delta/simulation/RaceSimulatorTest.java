@@ -1,5 +1,5 @@
-
 package com.delta.simulation;
+import com.delta.circuit.Circuit;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -12,8 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class RaceSimulatorTest {
 
     /** A race simulator configured for a 78-lap race. */
-    RaceSimulator simulator = new RaceSimulator(78);
-
+    RaceSimulator simulator = new RaceSimulator(new Circuit("Monaco", "Monaco", 78));
     /**
      * Checks that starting a race changes its status to Running.
      */
@@ -123,8 +122,7 @@ public class RaceSimulatorTest {
      */
     @Test
     void testRaceFinishesAfter52Laps() {
-        RaceSimulator silverstoneSimulator = new RaceSimulator(52);
-        silverstoneSimulator.startRace();
+        RaceSimulator silverstoneSimulator = new RaceSimulator(new Circuit("Silverstone", "United Kingdom", 52));        silverstoneSimulator.startRace();
         for (int i = 0; i < 52; i++) {
             silverstoneSimulator.completeLap();
         }
