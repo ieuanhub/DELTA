@@ -24,7 +24,7 @@ public class StatusController {
      *
      * @param simulator the race simulator managed by Spring.
      */
-    public StatusController(RaceSimulator simulator){
+    public StatusController(RaceSimulator simulator) {
         this.simulator = simulator;
     }
 
@@ -74,7 +74,7 @@ public class StatusController {
         race.put("raceStatus", simulator.getRaceStatus());
         race.put("currentLap", simulator.getCurrentLap());
         race.put("completedLaps", simulator.getCompletedLaps());
-        race.put("totalLaps", 78);
+        race.put("totalLaps", simulator.getTotalLaps());
         return race;
     }
 
@@ -82,7 +82,7 @@ public class StatusController {
      * Starts the race simulation.
      */
     @PostMapping("/api/race/start")
-    public void startRace(){
+    public void startRace() {
         simulator.startRace();
     }
 
@@ -90,7 +90,7 @@ public class StatusController {
      * Ends the race simulation.
      */
     @PostMapping("/api/race/end")
-    public void endRace(){
+    public void endRace() {
         simulator.endRace();
     }
 
@@ -98,7 +98,7 @@ public class StatusController {
      * Completes the current lap of the race.
      */
     @PostMapping("/api/race/lap/complete")
-    public void completeLap(){
+    public void completeLap() {
         simulator.completeLap();
     }
 

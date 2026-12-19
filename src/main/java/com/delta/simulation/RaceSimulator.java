@@ -53,7 +53,7 @@ public class RaceSimulator {
      *
      * @return the current race status.
      */
-    public String getRaceStatus(){
+    public String getRaceStatus() {
         return raceStatus;
     }
 
@@ -62,8 +62,17 @@ public class RaceSimulator {
      *
      * @return the current lap number.
      */
-    public int getCurrentLap(){
+    public int getCurrentLap() {
         return currentLap;
+    }
+
+    /**
+     * Retrieves the configured total number of race laps.
+     *
+     * @return the total number of laps.
+     */
+    public int getTotalLaps() {
+        return totalLaps;
     }
 
     /**
@@ -71,15 +80,15 @@ public class RaceSimulator {
      *
      * @return the number of completed laps.
      */
-    public int getCompletedLaps(){
+    public int getCompletedLaps() {
         return completedLaps;
     }
 
     /**
      * Ends the race if it is currently running.
      */
-    public void endRace(){
-        if (raceStatus.equals("Running")){
+    public void endRace() {
+        if (raceStatus.equals("Running")) {
             raceStatus = "Finished";
         }
     }
@@ -89,7 +98,7 @@ public class RaceSimulator {
      *
      * @param laps the total number of laps for the race.
      */
-    public RaceSimulator(@Value("${delta.race.total-laps:78}") int laps){
+    public RaceSimulator(@Value("${delta.race.total-laps:78}") int laps) {
         totalLaps = laps;
     }
 }
