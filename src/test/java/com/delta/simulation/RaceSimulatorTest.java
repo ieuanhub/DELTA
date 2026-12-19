@@ -1,12 +1,22 @@
+
 package com.delta.simulation;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * Tests the behaviour of the RaceSimulator class.
+ * Checks race starts, lap completion, race endings
+ * and different configured race distances.
+ */
 public class RaceSimulatorTest {
 
+    /** A race simulator configured for a 78-lap race. */
     RaceSimulator simulator = new RaceSimulator(78);
 
+    /**
+     * Checks that starting a race changes its status to Running.
+     */
     @Test
     void testStartRace() {
         simulator.startRace();
@@ -14,6 +24,10 @@ public class RaceSimulatorTest {
         assertEquals("Running", simulator.getRaceStatus());
     }
 
+    /**
+     * Checks that starting an already running race
+     * does not change its status.
+     */
     @Test
     void testCannotStartRaceTwice() {
         simulator.startRace();
@@ -22,6 +36,10 @@ public class RaceSimulatorTest {
         assertEquals("Running", simulator.getRaceStatus());
     }
 
+    /**
+     * Checks that completing a lap updates the completed lap count
+     * and advances the current lap.
+     */
     @Test
     void testCompleteLap() {
         simulator.startRace();
@@ -31,6 +49,9 @@ public class RaceSimulatorTest {
         assertEquals(2, simulator.getCurrentLap());
     }
 
+    /**
+     * Checks that a 78-lap race finishes after all laps are completed.
+     */
     @Test
     void testRaceFinishesAfter78Laps() {
         simulator.startRace();
@@ -42,6 +63,10 @@ public class RaceSimulatorTest {
         assertEquals("Finished", simulator.getRaceStatus());
     }
 
+    /**
+     * Checks that no additional laps can be completed
+     * after the race has finished.
+     */
     @Test
     void testCannotCompleteLapAfterRaceFinishes() {
         simulator.startRace();
@@ -57,6 +82,9 @@ public class RaceSimulatorTest {
         assertEquals("Finished", simulator.getRaceStatus());
     }
 
+    /**
+     * Checks that laps cannot be completed before the race starts.
+     */
     @Test
     void testCannotCompleteLapBeforeRaceStarts() {
         simulator.completeLap();
@@ -66,6 +94,10 @@ public class RaceSimulatorTest {
         assertEquals("Not Started", simulator.getRaceStatus());
     }
 
+    /**
+     * Checks that manually ending a running race
+     * changes its status to Finished.
+     */
     @Test
     void testEndRace() {
         simulator.startRace();
@@ -74,6 +106,10 @@ public class RaceSimulatorTest {
         assertEquals("Finished", simulator.getRaceStatus());
     }
 
+    /**
+     * Checks that attempting to end a race before it starts
+     * leaves its status unchanged.
+     */
     @Test
     void testCannotEndRaceBeforeStarting() {
         simulator.endRace();
@@ -81,6 +117,10 @@ public class RaceSimulatorTest {
         assertEquals("Not Started", simulator.getRaceStatus());
     }
 
+    /**
+     * Checks that a race configured for 52 laps
+     * finishes after completing all 52 laps.
+     */
     @Test
     void testRaceFinishesAfter52Laps() {
         RaceSimulator silverstoneSimulator = new RaceSimulator(52);
